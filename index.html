@@ -87,8 +87,7 @@ const load = () => { try { const d = localStorage.getItem(SK); return d ? JSON.p
 const save = (d) => { try { localStorage.setItem(SK, JSON.stringify(d)); } catch(e) {} };
 
 const esc = (v="") => String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const nl2br = (v="") => esc(v).replace(/
-/g,"<br/>");
+const nl2br = (v="") => esc(v).replace(/\r?\n/g,"<br/>");
 const fmtDate = (val) => { const d = val ? new Date(val) : new Date(); return isNaN(d.getTime()) ? esc(val||"") : d.toLocaleString("en-US",{month:"numeric",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",second:"2-digit"}); };
 
 const emailHTML = (r) => {
